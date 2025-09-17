@@ -1,0 +1,38 @@
+###
+#
+# Browse Books 
+#
+GET http://localhost:4004/odata/v4/catalog/Books
+
+###
+# Browse Book by ID
+GET http://localhost:4004/odata/v4/catalog/Books(26929514-237c-11ed-861d-0242ac120001)
+
+###
+# Insert a new Book
+POST http://localhost:4004/odata/v4/catalog/Books
+Content-Type: application/json
+
+{
+
+    "title" : "Handle Post request",
+    "author" : "Shukla Ji",
+    "price" : 2348.43,
+    "stock" : 2000
+}
+
+###update a book
+PATCH http://localhost:4004/odata/v4/catalog/Books(c24cdcb9-fffa-4967-b9ba-5e969d88320f)
+Content-Type: application/json
+
+{
+
+    "title" : "Atomic habbit",
+    "author" : "Nikhil Kamat",
+    "price" : 123.332,
+    "stock" : 454,
+    "location" : "Delhi"
+}
+
+### delete a record
+DELETE http://localhost:4004/odata/v4/catalog/Books(28529514-1dfd-4aef-a421-adf9e3afb872) HTTP/1.1
